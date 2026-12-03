@@ -13,7 +13,7 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
-  const product = await serverFetch<Product>(`/products/${slug}`, 60);
+  const product = await serverFetch<Product>(`/products/${slug}`, 0);
   if (!product) {
     return { title: 'Product Not Found' };
   }
@@ -34,7 +34,7 @@ export default async function ProductDetailPage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const product = await serverFetch<Product>(`/products/${slug}`, 60);
+  const product = await serverFetch<Product>(`/products/${slug}`, 0);
 
   if (!product) {
     return (

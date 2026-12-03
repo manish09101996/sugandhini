@@ -155,7 +155,7 @@ export async function serverFetch<T>(path: string, revalidate = 60): Promise<T |
   }
   try {
     const res = await fetch(`${getServerApiUrl()}${path}`, {
-      next: { revalidate },
+      ...(revalidate === 0 ? { cache: 'no-store' as const } : { next: { revalidate } }),
     });
     if (!res.ok) return null;
     return (await res.json()) as T;

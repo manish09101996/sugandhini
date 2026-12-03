@@ -14,7 +14,7 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
-  const category = await serverFetch<Category>(`/categories/${slug}`, 60);
+  const category = await serverFetch<Category>(`/categories/${slug}`, 0);
   if (!category) {
     return { title: 'Category Not Found' };
   }
@@ -31,8 +31,8 @@ export default async function CategoryDetailPage({
 }) {
   const { slug } = await params;
   const [category, productsRes] = await Promise.all([
-    serverFetch<Category>(`/categories/${slug}`, 60),
-    serverFetch<{ items: Product[] }>(`/products?category=${slug}&limit=50`, 60),
+    serverFetch<Category>(`/categories/${slug}`, 0),
+    serverFetch<{ items: Product[] }>(`/products?category=${slug}&limit=50`, 0),
   ]);
 
   if (!category) {

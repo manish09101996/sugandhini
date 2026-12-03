@@ -2,16 +2,21 @@
 
 import React, { useState } from 'react';
 import Link from 'next/link';
+import { useRouter } from 'next/navigation';
 import {
   CheckCircle2,
   Heart,
   Minus,
   Package,
   Plus,
+  Share2,
   ShieldCheck,
   ShoppingBag,
   Sparkles,
   Star,
+  X,
+  Zap,
+  ZoomIn,
 } from 'lucide-react';
 import { useStore } from '@/context/StoreContext';
 import { reviewsApi } from '@/lib/api';
@@ -22,17 +27,20 @@ import { ProductCard } from './ProductCard';
 
 export function ProductDetailClient({ product }: { product: Product }) {
   const { user, addToCart, toggleWishlist, isInWishlist, showToast } = useStore();
+  const router = useRouter();
   const images = product.images || [];
   const variants = product.variants || [];
   const defaultVariant = variants.find((v) => v.weightLabel === '100g') || variants[0];
 
   const [activeImageIdx, setActiveImageIdx] = useState(0);
+  const [zoomOpen, setZoomOpen] = useState(false);
   const [selectedVariantId, setSelectedVariantId] = useState(defaultVariant?.id || '');
   const [quantity, setQuantity] = useState(1);
   const [activeTab, setActiveTab] = useState<'description' | 'ingredients' | 'usage' | 'storage'>(
     'description',
   );
   const [adding, setAdding] = useState(false);
+  const [buyingNow, setBuyingNow] = useState(false);
 
   // Review state
   const [reviews, setReviews] = useState<Review[]>(product.reviews || []);
@@ -56,6 +64,26 @@ export function ProductDetailClient({ product }: { product: Product }) {
       await addToCart(product, activeVariant, quantity);
     } finally {
       setAdding(false);
+    }
+  };
+
+  const handleBuyNow = async () => {
+    if (!activeVariant) return;
+    setBuyingNow(true);
+    try {
+      await addToCart(product, activeVariant, quantity);
+      router.push('/checkout');
+    } finally {
+      setBuyingNow(false);
+    }
+  };
+
+  const handleShare = async () => {
+    try {
+      await navigator.clipboard.writeText(window.location.href);
+      showToast('Product link copied to clipboard', 'info');
+    } catch {
+      showToast('Share URL: ' + window.location.href, 'info');
     }
   };
 
@@ -88,9 +116,9 @@ export function ProductDetailClient({ product }: { product: Product }) {
   };
 
   return (
-    <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
+    <div className="mx-auto max-w-7xl px-4 py-8 sm:py-10 sm:px-6 lg:px-8">
       {/* Breadcrumb */}
-      <nav className="mb-8 flex flex-wrap items-center gap-2 text-xs text-charcoal-muted">
+      <nav className="mb-6 flex flex-wrap items-center gap-2 text-xs text-charcoal-muted">
         <Link href="/" className="hover:text-emerald-brand">
           Home
         </Link>
@@ -114,18 +142,34 @@ export function ProductDetailClient({ product }: { product: Product }) {
       </nav>
 
       {/* Main Product Section */}
-      <div className="grid gap-10 lg:grid-cols-12">
-        {/* Image Gallery */}
-        <div className="lg:col-span-6 space-y-4">
-          <div className="luxury-card aspect-square overflow-hidden bg-gradient-to-b from-cream-warm/70 to-cream-card p-6">
+      <div className="grid gap-8 lg:gap-12 lg:grid-cols-12 items-start">
+        {/* Sticky Image Gallery */}
+        <div className="lg:col-span-6 lg:sticky lg:top-28 space-y-4">
+          <div className="luxury-card relative aspect-[4/3] sm:aspect-square max-h-[460px] w-full overflow-hidden bg-gradient-to-b from-cream-warm/70 to-cream-card p-5 group">
             <AssetImage
               src={images[activeImageIdx]?.url}
               alt={images[activeImageIdx]?.altText || product.name}
               fit="contain"
               priority
               slotLabel={product.name}
-              className="h-full w-full"
+              className="h-full w-full transition-transform duration-300 group-hover:scale-[1.03]"
             />
+
+            <button
+              type="button"
+              onClick={() => setZoomOpen(true)}
+              className="absolute right-3 bottom-3 inline-flex items-center gap-1.5 rounded-full border border-gold-brand/40 bg-white/90 px-3 py-1.5 text-[11px] font-semibold text-emerald-brand shadow-sm hover:bg-white transition"
+              aria-label="Zoom image"
+            >
+              <ZoomIn className="h-3.5 w-3.5 text-gold-muted" />
+              Zoom
+            </button>
+
+            {discount > 0 && (
+              <span className="absolute left-3 top-3 rounded-full bg-gold-gradient px-3 py-1 text-xs font-bold uppercase tracking-wider text-emerald-deep shadow-sm">
+                {discount}% OFF
+              </span>
+            )}
           </div>
 
           {images.length > 1 && (
@@ -154,30 +198,38 @@ export function ProductDetailClient({ product }: { product: Product }) {
         </div>
 
         {/* Product Info */}
-        <div className="lg:col-span-6 space-y-6">
+        <div className="lg:col-span-6 space-y-5">
           <div>
-            <div className="flex flex-wrap items-center gap-2 mb-2">
-              <Link
-                href={`/categories/${product.category?.slug || ''}`}
-                className="rounded-full bg-emerald-brand/10 px-3 py-1 text-xs font-bold uppercase tracking-wider text-emerald-brand"
+            <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
+              <div className="flex flex-wrap items-center gap-2">
+                <Link
+                  href={`/categories/${product.category?.slug || ''}`}
+                  className="rounded-full bg-emerald-brand/10 px-3 py-1 text-xs font-bold uppercase tracking-wider text-emerald-brand"
+                >
+                  {product.category?.name}
+                </Link>
+                {product.isBestseller && (
+                  <span className="rounded-full bg-gold-gradient px-3 py-1 text-xs font-bold uppercase tracking-wider text-emerald-deep">
+                    Bestseller
+                  </span>
+                )}
+              </div>
+
+              <button
+                type="button"
+                onClick={handleShare}
+                className="inline-flex items-center gap-1 text-xs font-semibold text-charcoal-muted hover:text-emerald-brand"
+                aria-label="Share product"
               >
-                {product.category?.name}
-              </Link>
-              {product.isBestseller && (
-                <span className="rounded-full bg-gold-gradient px-3 py-1 text-xs font-bold uppercase tracking-wider text-emerald-deep">
-                  Bestseller
-                </span>
-              )}
-              <span className="text-xs text-charcoal-muted">
-                SKU: <strong className="text-emerald-brand">{activeVariant?.sku || product.sku}</strong>
-              </span>
+                <Share2 className="h-3.5 w-3.5" /> Share
+              </button>
             </div>
 
             <h1 className="font-serif text-3xl sm:text-4xl font-bold text-emerald-brand">
               {product.name}
             </h1>
 
-            <div className="mt-3 flex items-center gap-4">
+            <div className="mt-2.5 flex flex-wrap items-center gap-4">
               <div className="flex items-center gap-1 text-gold-brand">
                 {Array.from({ length: 5 }).map((_, i) => (
                   <Star
@@ -196,15 +248,18 @@ export function ProductDetailClient({ product }: { product: Product }) {
               <a href="#reviews" className="text-xs font-medium text-charcoal-muted hover:underline">
                 ({reviews.length} customer {reviews.length === 1 ? 'review' : 'reviews'})
               </a>
+              <span className="text-xs text-charcoal-muted">
+                SKU: <strong className="text-emerald-brand">{activeVariant?.sku || product.sku}</strong>
+              </span>
             </div>
           </div>
 
-          <p className="text-base leading-relaxed text-charcoal-muted">
+          <p className="text-sm sm:text-base leading-relaxed text-charcoal-muted">
             {product.shortDescription}
           </p>
 
-          {/* Price */}
-          <div className="rounded-2xl border border-gold-brand/30 bg-cream-card p-4 flex items-baseline gap-3">
+          {/* Price Card */}
+          <div className="rounded-2xl border border-gold-brand/35 bg-cream-card p-4 flex flex-wrap items-baseline gap-3">
             <span className="text-3xl font-bold text-emerald-brand">
               {formatINR(effectivePrice)}
             </span>
@@ -218,7 +273,13 @@ export function ProductDetailClient({ product }: { product: Product }) {
                 </span>
               </>
             )}
-            <span className="ml-auto text-xs font-medium text-emerald-brand">
+            <span
+              className={`ml-auto text-xs font-bold px-2.5 py-1 rounded-full ${
+                activeVariant && activeVariant.stock > 0
+                  ? 'bg-emerald-brand/10 text-emerald-brand'
+                  : 'bg-red-100 text-red-700'
+              }`}
+            >
               {activeVariant && activeVariant.stock > 0
                 ? `In Stock (${activeVariant.stock} packs)`
                 : 'Out of Stock'}
@@ -230,75 +291,90 @@ export function ProductDetailClient({ product }: { product: Product }) {
             <label className="block text-xs font-bold uppercase tracking-wider text-emerald-brand mb-2.5">
               Select Pack Weight
             </label>
-            <div className="flex flex-wrap gap-2.5">
-              {variants.map((v) => (
-                <button
-                  key={v.id}
-                  type="button"
-                  onClick={() => {
-                    setSelectedVariantId(v.id);
-                    setQuantity(1);
-                  }}
-                  className={`rounded-xl px-4 py-2.5 text-sm font-semibold transition border ${
-                    activeVariant?.id === v.id
-                      ? 'border-emerald-brand bg-emerald-brand text-gold-light shadow-sm'
-                      : 'border-emerald-brand/20 bg-white text-emerald-brand hover:border-gold-brand'
-                  }`}
-                >
-                  <span>{v.weightLabel}</span>
-                  <span className="ml-2 text-xs opacity-80">
-                    {formatINR(getEffectivePrice(v))}
-                  </span>
-                </button>
-              ))}
+            <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-2.5">
+              {variants.map((v) => {
+                const selected = activeVariant?.id === v.id;
+                return (
+                  <button
+                    key={v.id}
+                    type="button"
+                    onClick={() => {
+                      setSelectedVariantId(v.id);
+                      setQuantity(1);
+                    }}
+                    className={`rounded-xl px-3 py-2.5 text-center transition border ${
+                      selected
+                        ? 'border-emerald-brand bg-emerald-brand text-gold-light shadow-sm'
+                        : 'border-emerald-brand/20 bg-white text-emerald-brand hover:border-gold-brand'
+                    }`}
+                  >
+                    <span className="block text-sm font-bold">{v.weightLabel}</span>
+                    <span className="block text-[11px] opacity-85 mt-0.5">
+                      {formatINR(getEffectivePrice(v))}
+                    </span>
+                  </button>
+                );
+              })}
             </div>
           </div>
 
           {/* Quantity & Actions */}
-          <div className="flex flex-wrap items-center gap-3 pt-2">
-            <div className="inline-flex items-center rounded-full border border-emerald-brand/25 bg-white px-2 py-1">
+          <div className="space-y-3 pt-1">
+            <div className="flex items-center gap-3">
+              <div className="inline-flex items-center rounded-full border border-emerald-brand/25 bg-white px-2 py-1">
+                <button
+                  type="button"
+                  onClick={() => setQuantity((q) => Math.max(1, q - 1))}
+                  className="p-2 text-emerald-brand hover:bg-emerald-brand/5 rounded-full"
+                  aria-label="Decrease quantity"
+                >
+                  <Minus className="h-4 w-4" />
+                </button>
+                <span className="w-9 text-center text-sm font-bold">{quantity}</span>
+                <button
+                  type="button"
+                  onClick={() =>
+                    setQuantity((q) => Math.min(activeVariant?.stock || 1, q + 1))
+                  }
+                  className="p-2 text-emerald-brand hover:bg-emerald-brand/5 rounded-full"
+                  aria-label="Increase quantity"
+                >
+                  <Plus className="h-4 w-4" />
+                </button>
+              </div>
+
               <button
                 type="button"
-                onClick={() => setQuantity((q) => Math.max(1, q - 1))}
-                className="p-2 text-emerald-brand hover:bg-emerald-brand/5 rounded-full"
-                aria-label="Decrease quantity"
+                disabled={!activeVariant || activeVariant.stock <= 0 || adding}
+                onClick={handleAddToCart}
+                className="btn-gold flex-1"
               >
-                <Minus className="h-4 w-4" />
+                <ShoppingBag className="h-4 w-4" />
+                {activeVariant && activeVariant.stock <= 0
+                  ? 'Out of Stock'
+                  : adding
+                    ? 'Adding...'
+                    : `Add to Cart — ${formatINR(effectivePrice * quantity)}`}
               </button>
-              <span className="w-10 text-center text-sm font-bold">{quantity}</span>
+
               <button
                 type="button"
-                onClick={() =>
-                  setQuantity((q) => Math.min(activeVariant?.stock || 1, q + 1))
-                }
-                className="p-2 text-emerald-brand hover:bg-emerald-brand/5 rounded-full"
-                aria-label="Increase quantity"
+                onClick={() => toggleWishlist(product)}
+                className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-gold-brand/50 bg-white text-emerald-brand hover:border-gold-brand transition"
+                aria-label="Toggle wishlist"
               >
-                <Plus className="h-4 w-4" />
+                <Heart className={`h-5 w-5 ${saved ? 'fill-red-500 text-red-500' : ''}`} />
               </button>
             </div>
 
             <button
               type="button"
-              disabled={!activeVariant || activeVariant.stock <= 0 || adding}
-              onClick={handleAddToCart}
-              className="btn-gold flex-1 min-w-[200px]"
+              disabled={!activeVariant || activeVariant.stock <= 0 || buyingNow}
+              onClick={handleBuyNow}
+              className="btn-primary w-full"
             >
-              <ShoppingBag className="h-4 w-4" />
-              {activeVariant && activeVariant.stock <= 0
-                ? 'Currently Out of Stock'
-                : adding
-                  ? 'Adding to Cart...'
-                  : `Add to Cart — ${formatINR(effectivePrice * quantity)}`}
-            </button>
-
-            <button
-              type="button"
-              onClick={() => toggleWishlist(product)}
-              className="inline-flex h-12 w-12 items-center justify-center rounded-full border border-gold-brand/50 bg-white text-emerald-brand hover:border-gold-brand transition"
-              aria-label="Toggle wishlist"
-            >
-              <Heart className={`h-5 w-5 ${saved ? 'fill-red-500 text-red-500' : ''}`} />
+              <Zap className="h-4 w-4 text-gold-light" />
+              {buyingNow ? 'Preparing Checkout...' : 'Buy Now'}
             </button>
           </div>
 
@@ -350,6 +426,36 @@ export function ProductDetailClient({ product }: { product: Product }) {
           </div>
         </div>
       </div>
+
+      {/* Image Lightbox Modal */}
+      {zoomOpen && (
+        <div
+          onClick={() => setZoomOpen(false)}
+          className="fixed inset-0 z-50 flex items-center justify-center bg-emerald-deep/80 p-4 backdrop-blur-sm"
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className="relative max-w-2xl w-full rounded-3xl border-2 border-gold-brand/60 bg-cream-brand p-6 shadow-2xl"
+          >
+            <button
+              type="button"
+              onClick={() => setZoomOpen(false)}
+              className="absolute right-4 top-4 rounded-full bg-emerald-brand p-2 text-cream-brand hover:bg-emerald-deep"
+              aria-label="Close zoom"
+            >
+              <X className="h-5 w-5" />
+            </button>
+            <div className="aspect-square max-h-[75vh] w-full">
+              <AssetImage
+                src={images[activeImageIdx]?.url}
+                alt={images[activeImageIdx]?.altText || product.name}
+                fit="contain"
+                className="h-full w-full"
+              />
+            </div>
+          </div>
+        </div>
+      )}
 
       {/* Reviews Section */}
       <section id="reviews" className="mt-16 pt-12 border-t border-gold-brand/30">

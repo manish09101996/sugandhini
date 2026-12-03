@@ -91,119 +91,96 @@ export function HomeClient({
   return (
     <div className="overflow-x-hidden">
       {/* 1. HERO BANNER */}
-      <section className="relative bg-emerald-gradient text-cream-brand border-b-2 border-gold-brand/60 overflow-hidden">
-        {/* Subtle decorative filigree glow */}
-        <div className="pointer-events-none absolute -right-24 -top-24 h-96 w-96 rounded-full bg-gold-brand/15 blur-3xl" />
-        <div className="pointer-events-none absolute -left-24 bottom-0 h-72 w-72 rounded-full bg-gold-brand/10 blur-3xl" />
+      <section className="relative bg-gradient-to-b from-[#F4F5F1] via-[#FAF8F1] to-cream-brand border-b-2 border-gold-brand/50 overflow-hidden">
+        {/* Left & Right Studio Spice Compositions (Desktop) */}
+        <div className="pointer-events-none hidden lg:block absolute left-0 top-1/2 -translate-y-1/2 w-[300px] xl:w-[350px] select-none">
+          <img
+            src="/images/banners/hero-left-spices.png"
+            alt="Whole green cardamom, black peppercorns, cloves, star anise and cinnamon"
+            className="w-full h-auto object-contain mix-blend-multiply"
+          />
+        </div>
+        <div className="pointer-events-none hidden lg:block absolute right-0 top-1/2 -translate-y-1/2 w-[265px] xl:w-[320px] select-none">
+          <img
+            src="/images/banners/hero-right-spices.png"
+            alt="Kashmiri red chillies, coriander seeds, cumin and fresh turmeric"
+            className="w-full h-auto object-contain mix-blend-multiply"
+          />
+        </div>
 
-        <div className="mx-auto grid max-w-7xl items-center gap-10 px-4 py-14 sm:px-6 lg:grid-cols-12 lg:py-20 lg:px-8">
+        <div className="relative z-10 mx-auto max-w-4xl px-4 py-12 sm:py-16 lg:py-20 text-center">
           <motion.div
-            initial={{ opacity: 0, y: 24 }}
+            initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
-            className="lg:col-span-7 space-y-6"
+            transition={{ duration: 0.55 }}
+            className="space-y-5"
           >
-            <div className="inline-flex items-center gap-2 rounded-full border border-gold-brand/50 bg-emerald-deep/60 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.2em] text-gold-light">
-              <Sparkles className="h-3.5 w-3.5" />
-              Single-Origin Indian Spices
+            <div className="inline-flex items-center gap-2 rounded-full border border-gold-brand/50 bg-white/90 px-4 py-1.5 text-[11px] font-bold uppercase tracking-[0.2em] text-emerald-brand shadow-sm">
+              <Sparkles className="h-3.5 w-3.5 text-gold-muted" />
+              Pure Flavours, Naturally Yours.
             </div>
 
-            <h1 className="font-serif text-4xl font-bold leading-[1.1] tracking-tight sm:text-5xl lg:text-6xl text-cream-brand">
-              {heroBanner?.title || 'Discover the True Taste of India'}
+            <h1 className="font-serif text-4xl font-bold leading-[1.1] tracking-tight sm:text-5xl lg:text-[54px] text-charcoal-brand">
+              {heroBanner?.title && heroBanner.title !== 'Discover the True Taste of India'
+                ? heroBanner.title
+                : 'Bring Home the True Taste of India'}
+              <span className="mt-1 block text-emerald-soft">With Authentic Spices</span>
             </h1>
 
-            <p className="font-serif text-xl sm:text-2xl italic text-gold-light">
-              {heroBanner?.subtitle || 'Pure Flavours, Naturally Yours.'}
+            <p className="mx-auto max-w-xl text-sm sm:text-base leading-relaxed text-charcoal-muted">
+              Discover the rich aroma and traditional taste of carefully selected spices. Bring
+              authentic Indian flavours to your kitchen with <strong>SUGANDHINI</strong>.
             </p>
 
-            <p className="max-w-xl text-sm sm:text-base leading-relaxed text-cream-brand/85">
-              Hand-harvested whole spices, vibrant cold-ground powders, and heirloom masalas crafted
-              in small batches to preserve natural essential oils and authentic Indian aroma.
-            </p>
+            {/* Mobile Spice Visual Preview */}
+            <div className="grid grid-cols-2 gap-3 max-w-sm mx-auto lg:hidden pt-1">
+              <img
+                src="/images/banners/hero-left-spices.png"
+                alt="Whole Indian Spices"
+                className="w-full h-28 object-contain mix-blend-multiply"
+              />
+              <img
+                src="/images/banners/hero-right-spices.png"
+                alt="Turmeric, Chilli & Coriander"
+                className="w-full h-28 object-contain mix-blend-multiply"
+              />
+            </div>
 
-            <div className="flex flex-wrap items-center gap-4 pt-2">
-              <Link href={heroBanner?.ctaLink || '/shop'} className="btn-gold">
-                {heroBanner?.ctaText || 'Shop Now'} <ArrowRight className="h-4 w-4" />
-              </Link>
+            <div className="flex flex-wrap items-center justify-center gap-3.5 pt-2">
               <Link
-                href="/categories"
-                className="inline-flex items-center gap-2 rounded-full border border-gold-brand/50 px-6 py-3 text-sm font-semibold text-cream-brand hover:bg-white/10 transition"
+                href={heroBanner?.ctaLink || '/shop'}
+                className="btn-primary px-8 py-3.5 text-xs uppercase tracking-[0.16em] shadow-luxury"
               >
+                {heroBanner?.ctaText && heroBanner.ctaText !== 'Shop All Spices'
+                  ? heroBanner.ctaText
+                  : 'Shop Our Spices'}{' '}
+                <ArrowRight className="h-4 w-4 text-gold-light" />
+              </Link>
+              <Link href="/categories" className="btn-outline px-6 py-3.5 text-xs uppercase tracking-[0.14em] bg-white/80">
                 Explore Categories
               </Link>
             </div>
 
-            <div className="grid grid-cols-3 gap-4 pt-6 border-t border-gold-brand/25 max-w-lg">
-              <div>
-                <p className="font-serif text-2xl font-bold text-gold-light">100%</p>
-                <p className="text-xs text-cream-brand/75">Natural & Unadulterated</p>
-              </div>
-              <div>
-                <p className="font-serif text-2xl font-bold text-gold-light">Small Batch</p>
-                <p className="text-xs text-cream-brand/75">Cold-Milled Freshness</p>
-              </div>
-              <div>
-                <p className="font-serif text-2xl font-bold text-gold-light">Pan-India</p>
-                <p className="text-xs text-cream-brand/75">Express Delivery & COD</p>
-              </div>
-            </div>
-          </motion.div>
+            <p className="pt-2 font-serif text-4xl sm:text-5xl font-bold italic tracking-wide text-emerald-soft/90 drop-shadow-sm">
+              Pure Spices
+            </p>
 
-          <motion.div
-            initial={{ opacity: 0, scale: 0.96 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.65, delay: 0.1 }}
-            className="lg:col-span-5"
-          >
-            <div className="relative mx-auto w-full max-w-lg rounded-3xl border-2 border-gold-brand/60 bg-emerald-deep/90 p-5 shadow-2xl">
-              <div className="grid grid-cols-12 gap-4 items-center">
-                <div className="col-span-5 flex flex-col items-center justify-center">
-                  <img
-                    src="/images/brand/logo.jpg"
-                    alt="Sugandhini Spices Crest"
-                    className="w-full h-auto max-w-[170px] object-contain rounded-full border-2 border-gold-brand/70 shadow-gold"
-                  />
-                </div>
-                <div className="col-span-7 grid gap-3">
-                  <Link
-                    href="/products/garam-masala-whole"
-                    className="group overflow-hidden rounded-2xl border border-gold-brand/40 bg-cream-card p-2 transition hover:border-gold-light"
-                  >
-                    <AssetImage
-                      src="/images/products/garam-masala-whole.jpg"
-                      alt="Sugandhini Garam Masala (Whole)"
-                      fit="contain"
-                      priority
-                      className="h-32 w-full"
-                    />
-                    <p className="mt-1 text-center text-[11px] font-bold text-emerald-brand">
-                      Garam Masala (Whole)
-                    </p>
-                  </Link>
-                  <Link
-                    href="/products/coriander-seeds"
-                    className="group overflow-hidden rounded-2xl border border-gold-brand/40 bg-cream-card p-2 transition hover:border-gold-light"
-                  >
-                    <AssetImage
-                      src="/images/products/coriander-seeds.jpg"
-                      alt="Sugandhini Coriander Seeds"
-                      fit="contain"
-                      priority
-                      className="h-28 w-full"
-                    />
-                    <p className="mt-1 text-center text-[11px] font-bold text-emerald-brand">
-                      Coriander Seeds (Dhania)
-                    </p>
-                  </Link>
-                </div>
+            <div className="mx-auto grid max-w-xl grid-cols-3 gap-4 pt-5 border-t border-gold-brand/30">
+              <div>
+                <p className="font-serif text-xl sm:text-2xl font-bold text-emerald-brand">100%</p>
+                <p className="text-[11px] text-charcoal-muted">Pure &amp; Unadulterated</p>
               </div>
-              <div className="mt-4 rounded-2xl border border-gold-brand/30 bg-emerald-brand/70 px-4 py-2.5 text-center">
-                <p className="text-[11px] font-semibold uppercase tracking-widest text-gold-light">
-                  Harvest Highlight • Actual Product Photography
+              <div>
+                <p className="font-serif text-xl sm:text-2xl font-bold text-emerald-brand">
+                  Small Batch
                 </p>
-                <p className="font-serif text-sm font-bold text-cream-brand">
-                  Whole Garam Masala &amp; Rajasthani Coriander Seeds
+                <p className="text-[11px] text-charcoal-muted">Cold-Milled Freshness</p>
+              </div>
+              <div>
+                <p className="font-serif text-xl sm:text-2xl font-bold text-emerald-brand">
+                  Pan-India
                 </p>
+                <p className="text-[11px] text-charcoal-muted">Express &amp; COD</p>
               </div>
             </div>
           </motion.div>

@@ -8,12 +8,12 @@ export const dynamic = 'force-dynamic';
 export default async function HomePage() {
   const [categoriesRes, bestsellersRes, featuredRes, bannersRes, reviewsRes, cmsRes] =
     await Promise.all([
-      serverFetch<Category[]>('/categories', 60),
-      serverFetch<{ items: Product[] }>('/products?bestseller=true&limit=8', 60),
-      serverFetch<{ items: Product[] }>('/products?featured=true&limit=8', 60),
-      serverFetch<Banner[]>('/cms/banners', 60),
-      serverFetch<Review[]>('/reviews/highlights', 60),
-      serverFetch<CmsContent[]>('/cms/content', 60),
+      serverFetch<Category[]>('/categories', 0),
+      serverFetch<{ items: Product[] }>('/products?bestseller=true&limit=8', 0),
+      serverFetch<{ items: Product[] }>('/products?featured=true&limit=8', 0),
+      serverFetch<Banner[]>('/cms/banners', 0),
+      serverFetch<Review[]>('/reviews/highlights', 0),
+      serverFetch<CmsContent[]>('/cms/content', 0),
     ]);
 
   const cmsMap: Record<string, CmsContent> = {};
