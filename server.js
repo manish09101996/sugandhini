@@ -34,10 +34,12 @@ const PUBLIC_PORT = Number(process.env.PORT || 3000);
 const BACKEND_PORT = PUBLIC_PORT === 4000 ? 4010 : 4000;
 const FRONTEND_PORT = PUBLIC_PORT === 3001 ? 3002 : 3001;
 
+const rootFileEnv = loadEnvFile(path.join(__dirname, '.env'));
 const backendFileEnv = loadEnvFile(path.join(__dirname, 'backend', '.env'));
 const frontendFileEnv = loadEnvFile(path.join(__dirname, 'frontend', '.env.local'));
 
 const backendEnv = {
+  ...rootFileEnv,
   ...backendFileEnv,
   ...process.env,
   NODE_ENV: process.env.NODE_ENV || 'production',
@@ -45,6 +47,7 @@ const backendEnv = {
 };
 
 const frontendEnv = {
+  ...rootFileEnv,
   ...frontendFileEnv,
   ...process.env,
   NODE_ENV: process.env.NODE_ENV || 'production',
