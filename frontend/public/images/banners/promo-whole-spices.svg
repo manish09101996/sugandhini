@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" fill="none">
+  <defs>
+    <radialGradient id="hbg" cx="50%" cy="45%" r="70%">
+      <stop offset="0%" stop-color="#0A5430"/>
+      <stop offset="60%" stop-color="#003B1F"/>
+      <stop offset="100%" stop-color="#001F10"/>
+    </radialGradient>
+    <linearGradient id="hgold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F7E199"/>
+      <stop offset="50%" stop-color="#D4A72C"/>
+      <stop offset="100%" stop-color="#8A610C"/>
+    </linearGradient>
+    <radialGradient id="hchilli" cx="45%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#D9381E"/>
+      <stop offset="100%" stop-color="#7B100A"/>
+    </radialGradient>
+    <radialGradient id="hturmeric" cx="45%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#F7B733"/>
+      <stop offset="100%" stop-color="#AD6005"/>
+    </radialGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#hbg)"/>
+  <rect x="24" y="24" width="752" height="552" rx="28" stroke="#D4A72C" stroke-opacity="0.55" stroke-width="2"/>
+  <circle cx="400" cy="300" r="230" stroke="#D4A72C" stroke-opacity="0.22" stroke-dasharray="6 10" stroke-width="2"/>
+
+  <!-- Top Center Bowl: Turmeric -->
+  <ellipse cx="400" cy="245" rx="115" ry="30" fill="#00160A" fill-opacity="0.4"/>
+  <path d="M290 175 C290 242, 510 242, 510 175 Z" fill="url(#hgold)"/>
+  <ellipse cx="400" cy="175" rx="110" ry="28" fill="#7A5308"/>
+  <path d="M304 175 Q400 88 496 175 Q400 198 304 175 Z" fill="url(#hturmeric)"/>
+
+  <!-- Bottom Left Bowl: Kashmiri Chilli -->
+  <ellipse cx="220" cy="430" rx="125" ry="34" fill="#00160A" fill-opacity="0.45"/>
+  <path d="M100 355 C100 426, 340 426, 340 355 Z" fill="url(#hgold)"/>
+  <ellipse cx="220" cy="355" rx="120" ry="30" fill="#7A5308"/>
+  <path d="M116 355 Q220 262 324 355 Q220 382 116 355 Z" fill="url(#hchilli)"/>
+
+  <!-- Bottom Right Bowl: Whole Spices -->
+  <ellipse cx="580" cy="430" rx="125" ry="34" fill="#00160A" fill-opacity="0.45"/>
+  <path d="M460 355 C460 426, 700 426, 700 355 Z" fill="url(#hgold)"/>
+  <ellipse cx="580" cy="355" rx="120" ry="30" fill="#7A5308"/>
+  <path d="M476 355 Q580 270 684 355 Q580 382 476 355 Z" fill="#5D3A1A"/>
+  <g fill="#C89B54">
+    <circle cx="545" cy="340" r="8"/><circle cx="570" cy="328" r="8"/>
+    <circle cx="595" cy="332" r="8"/><circle cx="620" cy="342" r="8"/>
+    <circle cx="560" cy="352" r="8"/><circle cx="585" cy="348" r="8"/>
+    <circle cx="610" cy="354" r="8"/>
+  </g>
+
+  <!-- Cinnamon, Star Anise & Cardamom -->
+  <rect x="372" y="340" width="20" height="125" rx="9" transform="rotate(-24 372 340)" fill="#8B4513" stroke="#C47943" stroke-width="2"/>
+  <rect x="394" y="346" width="20" height="120" rx="9" transform="rotate(-12 394 346)" fill="#6E330B" stroke="#B66B36" stroke-width="2"/>
+  <g transform="translate(175 180)">
+    <path d="M0 -34 L9 -10 L34 -12 L15 5 L24 30 L0 16 L-24 30 L-15 5 L-34 -12 L-9 -10 Z" fill="#7D3618" stroke="#D4A72C" stroke-width="1.5"/>
+  </g>
+  <ellipse cx="625" cy="185" rx="26" ry="14" transform="rotate(-22 625 185)" fill="#6D9B45" stroke="#B3DB88" stroke-width="1.5"/>
+  <ellipse cx="655" cy="212" rx="24" ry="13" transform="rotate(18 655 212)" fill="#588235" stroke="#B3DB88" stroke-width="1.5"/>
+</svg>

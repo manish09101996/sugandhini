@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" fill="none">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="45%" r="65%">
+      <stop offset="0%" stop-color="#FFFDF6"/>
+      <stop offset="100%" stop-color="#F2E3BE"/>
+    </radialGradient>
+    <linearGradient id="brass" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F2D77E"/>
+      <stop offset="50%" stop-color="#C99722"/>
+      <stop offset="100%" stop-color="#8A610C"/>
+    </linearGradient>
+    <radialGradient id="chilli" cx="45%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#D9381E"/>
+      <stop offset="65%" stop-color="#9E1B14"/>
+      <stop offset="100%" stop-color="#6B0E0A"/>
+    </radialGradient>
+    <radialGradient id="turmeric" cx="45%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#F7B733"/>
+      <stop offset="65%" stop-color="#DF8A11"/>
+      <stop offset="100%" stop-color="#A85D05"/>
+    </radialGradient>
+  </defs>
+  <rect width="600" height="600" fill="url(#bg)"/>
+  <rect x="24" y="24" width="552" height="552" rx="28" stroke="#D4A72C" stroke-opacity="0.45" stroke-width="2"/>
+  <circle cx="300" cy="300" r="220" fill="#003B1F" fill-opacity="0.05"/>
+
+  <!-- Left Bowl: Kashmiri Red Chilli Powder -->
+  <ellipse cx="215" cy="355" rx="125" ry="38" fill="#002815" fill-opacity="0.14"/>
+  <path d="M98 280 C98 355, 332 355, 332 280 Z" fill="url(#brass)"/>
+  <ellipse cx="215" cy="280" rx="117" ry="32" fill="#7A5308"/>
+  <path d="M112 280 Q215 170 318 280 Q215 308 112 280 Z" fill="url(#chilli)"/>
+  <circle cx="195" cy="238" r="3" fill="#F26B4E" opacity="0.7"/>
+  <circle cx="232" cy="245" r="2.5" fill="#F26B4E" opacity="0.6"/>
+
+  <!-- Right Bowl: Lakadong Turmeric -->
+  <ellipse cx="390" cy="405" rx="120" ry="36" fill="#002815" fill-opacity="0.16"/>
+  <path d="M278 332 C278 405, 502 405, 502 332 Z" fill="url(#brass)"/>
+  <ellipse cx="390" cy="332" rx="112" ry="30" fill="#7A5308"/>
+  <path d="M292 332 Q390 225 488 332 Q390 358 292 332 Z" fill="url(#turmeric)"/>
+  <circle cx="375" cy="292" r="3" fill="#FFE082" opacity="0.75"/>
+  <circle cx="410" cy="302" r="2.5" fill="#FFE082" opacity="0.7"/>
+
+  <!-- Decorative Spice Leaves -->
+  <path d="M125 185 Q170 145 205 185 Q165 215 125 185 Z" fill="#1E5631" opacity="0.85"/>
+  <path d="M405 190 Q455 155 485 195 Q440 225 405 190 Z" fill="#2E6F40" opacity="0.8"/>
+  <circle cx="300" cy="115" r="22" stroke="#D4A72C" stroke-width="2" fill="#003B1F"/>
+  <path d="M300 101 L304 111 L314 115 L304 119 L300 129 L296 119 L286 115 L296 111 Z" fill="#E8C868"/>
+</svg>

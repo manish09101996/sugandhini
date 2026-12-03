@@ -1,0 +1,30 @@
+# Dependencies
+node_modules/
+.pnp
+.pnp.js
+
+# Builds
+.next/
+out/
+dist/
+build/
+coverage/
+
+# Environment & Secrets
+.env
+.env.local
+.env.*.local
+backend/.env
+frontend/.env.local
+
+# Local Database & Uploads
+backend/.pgdata/
+backend/uploads/
+*.tsbuildinfo
+next-env.d.ts
+
+# Logs & OS
+npm-debug.log*
+yarn-debug.log*
+.DS_Store
+Thumbs.db

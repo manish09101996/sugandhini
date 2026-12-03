@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" fill="none">
+  <defs>
+    <radialGradient id="bg2" cx="50%" cy="45%" r="65%">
+      <stop offset="0%" stop-color="#FFFDF6"/>
+      <stop offset="100%" stop-color="#EFE2C2"/>
+    </radialGradient>
+    <linearGradient id="wood" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#A66D3B"/>
+      <stop offset="50%" stop-color="#7B4820"/>
+      <stop offset="100%" stop-color="#4A2910"/>
+    </linearGradient>
+    <linearGradient id="brass2" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F2D77E"/>
+      <stop offset="50%" stop-color="#C99722"/>
+      <stop offset="100%" stop-color="#8A610C"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="600" fill="url(#bg2)"/>
+  <rect x="24" y="24" width="552" height="552" rx="28" stroke="#D4A72C" stroke-opacity="0.45" stroke-width="2"/>
+
+  <!-- Top Left Bowl: Cumin Seeds -->
+  <ellipse cx="215" cy="300" rx="115" ry="34" fill="#002815" fill-opacity="0.14"/>
+  <path d="M105 232 C105 300, 325 300, 325 232 Z" fill="url(#wood)"/>
+  <ellipse cx="215" cy="232" rx="110" ry="30" fill="#5D3617"/>
+  <path d="M118 232 Q215 162 312 232 Q215 256 118 232 Z" fill="#8C6D46"/>
+  <!-- Cumin grains -->
+  <g fill="#5C4021">
+    <ellipse cx="185" cy="218" rx="7" ry="2.5" transform="rotate(20 185 218)"/>
+    <ellipse cx="215" cy="206" rx="7" ry="2.5" transform="rotate(-15 215 206)"/>
+    <ellipse cx="242" cy="222" rx="7" ry="2.5" transform="rotate(32 242 222)"/>
+    <ellipse cx="205" cy="228" rx="7" ry="2.5" transform="rotate(-25 205 228)"/>
+    <ellipse cx="262" cy="215" rx="7" ry="2.5" transform="rotate(10 262 215)"/>
+    <ellipse cx="165" cy="224" rx="7" ry="2.5" transform="rotate(-30 165 224)"/>
+  </g>
+
+  <!-- Bottom Right Bowl: Black Peppercorns -->
+  <ellipse cx="382" cy="420" rx="120" ry="36" fill="#002815" fill-opacity="0.16"/>
+  <path d="M268 345 C268 420, 496 420, 496 345 Z" fill="url(#brass2)"/>
+  <ellipse cx="382" cy="345" rx="114" ry="31" fill="#6E4A08"/>
+  <path d="M282 345 Q382 268 482 345 Q382 372 282 345 Z" fill="#231F1E"/>
+  <g fill="#3E3735">
+    <circle cx="345" cy="332" r="8"/><circle cx="368" cy="320" r="8"/>
+    <circle cx="392" cy="322" r="8"/><circle cx="415" cy="334" r="8"/>
+    <circle cx="358" cy="342" r="8"/><circle cx="382" cy="338" r="8"/>
+    <circle cx="406" cy="344" r="8"/><circle cx="326" cy="342" r="7"/>
+    <circle cx="436" cy="342" r="7"/>
+  </g>
+
+  <!-- Bay leaves -->
+  <path d="M128 402 Q188 355 245 390 Q190 432 128 402 Z" fill="#3D5A36"/>
+  <path d="M142 400 L228 391" stroke="#A7C49C" stroke-width="2" opacity="0.6"/>
+</svg>

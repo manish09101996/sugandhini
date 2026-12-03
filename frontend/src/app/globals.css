@@ -1,0 +1,49 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #FFF9E9;
+    color: #1F2A22;
+  }
+
+  body {
+    background-color: #FFF9E9;
+    color: #1F2A22;
+    font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+  }
+}
+
+@layer components {
+  .luxury-card {
+    @apply bg-cream-card border border-gold-brand/30 rounded-2xl shadow-sm transition-all duration-300;
+  }
+
+  .luxury-card:hover {
+    @apply border-gold-brand/70 shadow-luxury;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-emerald-brand px-6 py-3 text-sm font-semibold tracking-wide text-cream-brand transition-all duration-200 hover:bg-emerald-deep hover:shadow-luxury focus:outline-none focus:ring-2 focus:ring-gold-brand focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .btn-gold {
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-gold-gradient px-6 py-3 text-sm font-semibold tracking-wide text-emerald-deep transition-all duration-200 hover:shadow-gold hover:brightness-105 focus:outline-none focus:ring-2 focus:ring-emerald-brand focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .btn-outline {
+    @apply inline-flex items-center justify-center gap-2 rounded-full border border-emerald-brand/30 bg-transparent px-6 py-3 text-sm font-semibold text-emerald-brand transition-all duration-200 hover:border-gold-brand hover:bg-emerald-brand hover:text-cream-brand focus:outline-none focus:ring-2 focus:ring-gold-brand;
+  }
+
+  .input-luxury {
+    @apply w-full rounded-xl border border-emerald-brand/20 bg-white/90 px-4 py-2.5 text-sm text-charcoal-brand placeholder:text-charcoal-muted/60 focus:border-gold-brand focus:outline-none focus:ring-2 focus:ring-gold-brand/25 transition;
+  }
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+}

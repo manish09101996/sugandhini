@@ -1,0 +1,17 @@
+{
+  "name": "sugandhini-spices-platform",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Sugandhini Spices — Full-Stack Next.js + NestJS + PostgreSQL E-Commerce Platform",
+  "scripts": {
+    "dev:backend": "npm --prefix backend run start:dev",
+    "dev:frontend": "npm --prefix frontend run dev",
+    "build:backend": "npm --prefix backend run build",
+    "build:frontend": "npm --prefix frontend run build",
+    "test:backend": "npm --prefix backend test",
+    "prisma:generate": "npm --prefix backend run prisma:generate",
+    "prisma:push": "npm --prefix backend run prisma:push",
+    "prisma:migrate": "npm --prefix backend run prisma:migrate",
+    "prisma:seed": "npm --prefix backend run prisma:seed"
+  }
+}
