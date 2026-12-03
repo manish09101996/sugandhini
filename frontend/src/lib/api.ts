@@ -145,6 +145,14 @@ export async function apiRequest<T>(
  * Returns null gracefully if backend is unavailable during static build.
  */
 export async function serverFetch<T>(path: string, revalidate = 60): Promise<T | null> {
+  const inMemoryDispatch = (globalThis as any).__SUGANDHINI_DISPATCH;
+  if (typeof inMemoryDispatch === 'function') {
+    try {
+      return (await inMemoryDispatch(path)) as T | null;
+    } catch {
+      return null;
+    }
+  }
   try {
     const res = await fetch(`${getServerApiUrl()}${path}`, {
       next: { revalidate },
