@@ -7,7 +7,7 @@
     "node": ">=20.0.0"
   },
   "scripts": {
-    "build": "npm --prefix backend install --include=dev --no-audit --no-fund && npm --prefix backend run prisma:generate && npm --prefix backend run build && npm --prefix frontend install --include=dev --no-audit --no-fund && npm --prefix frontend run build && node -e \"const fs=require('fs');fs.rmSync('.next',{recursive:true,force:true});fs.cpSync('frontend/.next','.next',{recursive:true});\"",
+    "build": "npm --prefix backend install --include=dev --no-audit --no-fund && npm --prefix backend run prisma:generate && npm --prefix backend run build && npm --prefix frontend install --include=dev --no-audit --no-fund && npm --prefix frontend run build && node scripts/prepare-hostinger.js",
     "start": "node server.js",
     "dev:backend": "npm --prefix backend run start:dev",
     "dev:frontend": "npm --prefix frontend run dev",

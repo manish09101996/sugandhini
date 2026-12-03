@@ -77,17 +77,33 @@ const backendProc = spawn(
   },
 );
 
-console.log(`[Sugandhini] Starting Next.js Storefront on 127.0.0.1:${FRONTEND_PORT}...`);
+const standaloneCandidates = [
+  path.join(__dirname, '.next', 'standalone', 'server.js'),
+  path.join(__dirname, 'frontend', '.next', 'standalone', 'server.js'),
+];
+const standaloneEntry = standaloneCandidates.find((p) => fs.existsSync(p));
 const nextBin = path.join(__dirname, 'frontend', 'node_modules', 'next', 'dist', 'bin', 'next');
-const frontendProc = spawn(
-  process.execPath,
-  [nextBin, 'start', '-p', String(FRONTEND_PORT), '-H', '127.0.0.1'],
-  {
-    cwd: path.join(__dirname, 'frontend'),
+
+let frontendProc;
+if (standaloneEntry) {
+  console.log(`[Sugandhini] Starting Next.js Standalone (${standaloneEntry}) on 127.0.0.1:${FRONTEND_PORT}...`);
+  frontendProc = spawn(process.execPath, [standaloneEntry], {
+    cwd: path.dirname(standaloneEntry),
     env: frontendEnv,
     stdio: 'inherit',
-  },
-);
+  });
+} else {
+  console.log(`[Sugandhini] Starting Next.js Storefront on 127.0.0.1:${FRONTEND_PORT}...`);
+  frontendProc = spawn(
+    process.execPath,
+    [nextBin, 'start', '-p', String(FRONTEND_PORT), '-H', '127.0.0.1'],
+    {
+      cwd: path.join(__dirname, 'frontend'),
+      env: frontendEnv,
+      stdio: 'inherit',
+    },
+  );
+}
 
 function proxyRequest(req, res, targetPort) {
   const options = {
