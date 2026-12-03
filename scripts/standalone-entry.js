@@ -38,6 +38,7 @@ const fileEnv = {
   ...loadEnvFile(path.join(standaloneDir, '..', '..', '.env')),
   ...loadEnvFile(path.join(standaloneDir, '..', '..', 'backend', '.env')),
   ...loadEnvFile(path.join(standaloneDir, '..', '..', 'frontend', '.env.local')),
+  ...loadEnvFile(path.join(standaloneDir, '_backend', '.env')),
   ...loadEnvFile(path.join(standaloneDir, '.env')),
 };
 for (const [k, v] of Object.entries(fileEnv)) {

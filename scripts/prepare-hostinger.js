@@ -95,4 +95,42 @@ fs.cpSync(nmSrc, nmDest, {
   },
 });
 
+// Copy root .env (if Hostinger wrote one during build) or persist build-time runtime env vars into _backend/.env
+const rootEnvFile = path.join(rootDir, '.env');
+const backendEnvDest = path.join(backendDest, '.env');
+const standaloneEnvDest = path.join(rootStandalone, '.env');
+if (fs.existsSync(rootEnvFile)) {
+  fs.copyFileSync(rootEnvFile, backendEnvDest);
+  fs.copyFileSync(rootEnvFile, standaloneEnvDest);
+} else {
+  const runtimeKeys = [
+    'DATABASE_URL',
+    'DIRECT_URL',
+    'JWT_ACCESS_SECRET',
+    'JWT_REFRESH_SECRET',
+    'FRONTEND_URL',
+    'RAZORPAY_KEY_ID',
+    'RAZORPAY_KEY_SECRET',
+    'RAZORPAY_WEBHOOK_SECRET',
+    'CLOUDINARY_CLOUD_NAME',
+    'CLOUDINARY_API_KEY',
+    'CLOUDINARY_API_SECRET',
+    'SMTP_HOST',
+    'SMTP_PORT',
+    'SMTP_USER',
+    'SMTP_PASS',
+    'SMTP_FROM',
+  ];
+  const lines = [];
+  for (const key of runtimeKeys) {
+    if (process.env[key]) {
+      lines.push(`${key}=${JSON.stringify(process.env[key])}`);
+    }
+  }
+  if (lines.length > 0) {
+    fs.writeFileSync(backendEnvDest, lines.join('\n') + '\n', 'utf8');
+    fs.writeFileSync(standaloneEnvDest, lines.join('\n') + '\n', 'utf8');
+  }
+}
+
 console.log('Prepared root .next with unified single-process server + NestJS _backend successfully.');
