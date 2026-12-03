@@ -53,10 +53,20 @@ const frontendEnv = {
   INTERNAL_API_URL: `http://127.0.0.1:${BACKEND_PORT}/api/v1`,
 };
 
-console.log(`[Sugandhini] Starting NestJS API on 127.0.0.1:${BACKEND_PORT}...`);
+const backendEntryCandidates = [
+  path.join(__dirname, 'backend', 'dist', 'src', 'main.js'),
+  path.join(__dirname, 'backend', 'dist', 'main.js'),
+];
+const backendEntry = backendEntryCandidates.find((p) => fs.existsSync(p));
+if (!backendEntry) {
+  console.error('[Sugandhini] ERROR: Compiled NestJS entry not found in backend/dist.');
+  process.exit(1);
+}
+
+console.log(`[Sugandhini] Starting NestJS API (${backendEntry}) on 127.0.0.1:${BACKEND_PORT}...`);
 const backendProc = spawn(
   process.execPath,
-  [path.join(__dirname, 'backend', 'dist', 'main.js')],
+  [backendEntry],
   {
     cwd: path.join(__dirname, 'backend'),
     env: backendEnv,
