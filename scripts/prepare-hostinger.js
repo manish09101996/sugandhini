@@ -1,7 +1,9 @@
 /**
  * Post-build helper for Hostinger Node.js deployment:
  * 1. Copies Next.js static chunks & public assets into `frontend/.next/standalone`.
- * 2. Mirrors `frontend/.next` to root `.next` so `.next/standalone/server.js` is present at root.
+ * 2. Bundles the compiled NestJS backend into `frontend/.next/standalone/_backend`.
+ * 3. Installs unified `standalone-entry.js` as `.next/standalone/server.js` (with `next-server.js`).
+ * 4. Mirrors `frontend/.next` to root `.next`.
  */
 const fs = require('fs');
 const path = require('path');
@@ -10,10 +12,20 @@ const rootDir = path.resolve(__dirname, '..');
 const frontendNext = path.join(rootDir, 'frontend', '.next');
 const standaloneDir = path.join(frontendNext, 'standalone');
 const rootNext = path.join(rootDir, '.next');
+const backendSrc = path.join(rootDir, 'backend');
 
-if (!fs.existsSync(path.join(standaloneDir, 'server.js'))) {
+const standaloneServer = path.join(standaloneDir, 'server.js');
+const nextServer = path.join(standaloneDir, 'next-server.js');
+
+if (!fs.existsSync(standaloneServer)) {
   console.error('ERROR: frontend/.next/standalone/server.js not found. Ensure output: "standalone" is set.');
   process.exit(1);
+}
+
+// Preserve original Next.js standalone server as next-server.js
+const currentContent = fs.readFileSync(standaloneServer, 'utf8');
+if (currentContent.includes('startServer') || !fs.existsSync(nextServer)) {
+  fs.copyFileSync(standaloneServer, nextServer);
 }
 
 // Copy .next/static into standalone/.next/static
@@ -32,8 +44,54 @@ if (fs.existsSync(publicSrc)) {
   fs.cpSync(publicSrc, publicDest, { recursive: true });
 }
 
+// Bundle NestJS backend runtime inside standalone/_backend
+const backendDest = path.join(standaloneDir, '_backend');
+fs.rmSync(backendDest, { recursive: true, force: true });
+fs.mkdirSync(backendDest, { recursive: true });
+
+fs.cpSync(path.join(backendSrc, 'dist'), path.join(backendDest, 'dist'), { recursive: true });
+fs.cpSync(path.join(backendSrc, 'package.json'), path.join(backendDest, 'package.json'));
+if (fs.existsSync(path.join(backendSrc, 'prisma'))) {
+  fs.cpSync(path.join(backendSrc, 'prisma'), path.join(backendDest, 'prisma'), { recursive: true });
+}
+
+const devOnlyTopDirs = new Set([
+  'typescript',
+  'jest',
+  'ts-jest',
+  'ts-node',
+  'supertest',
+  'prisma',
+  '@types',
+  '@jest',
+  '@electric-sql',
+  'eslint',
+  'prettier',
+  '.cache',
+]);
+const devOnlyNestSubDirs = new Set(['cli', 'schematics', 'testing']);
+
+const nmSrc = path.join(backendSrc, 'node_modules');
+const nmDest = path.join(backendDest, 'node_modules');
+fs.cpSync(nmSrc, nmDest, {
+  recursive: true,
+  filter: (src) => {
+    const rel = path.relative(nmSrc, src);
+    if (!rel) return true;
+    const parts = rel.split(path.sep);
+    if (devOnlyTopDirs.has(parts[0])) return false;
+    if (parts[0] === '@nestjs' && parts.length > 1 && devOnlyNestSubDirs.has(parts[1])) {
+      return false;
+    }
+    return true;
+  },
+});
+
+// Replace standalone/server.js with unified proxy entrypoint
+fs.copyFileSync(path.join(__dirname, 'standalone-entry.js'), standaloneServer);
+
 // Mirror frontend/.next -> root .next
 fs.rmSync(rootNext, { recursive: true, force: true });
 fs.cpSync(frontendNext, rootNext, { recursive: true });
 
-console.log('Prepared root .next and .next/standalone/server.js successfully.');
+console.log('Prepared root .next with unified standalone server + NestJS _backend successfully.');
