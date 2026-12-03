@@ -11,9 +11,15 @@ export function resolveMediaUrl(url?: string | null): string {
   if (!url) return '';
   if (url.startsWith('http://') || url.startsWith('https://')) return url;
   if (url.startsWith('/uploads/')) {
-    const apiBase = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:4000/api/v1';
-    const origin = apiBase.replace(/\/api\/v1\/?$/, '');
-    return `${origin}${url}`;
+    const apiBase = process.env.NEXT_PUBLIC_API_URL || '';
+    if (apiBase.startsWith('http')) {
+      const origin = apiBase.replace(/\/api\/v1\/?$/, '');
+      return `${origin}${url}`;
+    }
+    if (typeof window !== 'undefined' && window.location.hostname === 'localhost' && window.location.port === '3000') {
+      return `http://localhost:4000${url}`;
+    }
+    return url;
   }
   return url;
 }

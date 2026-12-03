@@ -13,7 +13,26 @@ import type {
   WishlistItem,
 } from '@/types';
 
-const API_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:4000/api/v1';
+function getClientApiUrl(): string {
+  if (process.env.NEXT_PUBLIC_API_URL) {
+    return process.env.NEXT_PUBLIC_API_URL;
+  }
+  if (typeof window !== 'undefined') {
+    if (window.location.hostname === 'localhost' && window.location.port === '3000') {
+      return 'http://localhost:4000/api/v1';
+    }
+    return '/api/v1';
+  }
+  return process.env.INTERNAL_API_URL || 'http://127.0.0.1:4000/api/v1';
+}
+
+function getServerApiUrl(): string {
+  return (
+    process.env.INTERNAL_API_URL ||
+    process.env.NEXT_PUBLIC_API_URL ||
+    'http://127.0.0.1:4000/api/v1'
+  );
+}
 
 const TOKEN_STORAGE_KEY = 'sugandhini_tokens';
 
@@ -50,7 +69,7 @@ async function tryRefreshTokens(): Promise<StoredTokens | null> {
   if (!refreshPromise) {
     refreshPromise = (async () => {
       try {
-        const res = await fetch(`${API_URL}/auth/refresh`, {
+        const res = await fetch(`${getClientApiUrl()}/auth/refresh`, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ refreshToken: current.refreshToken }),
@@ -86,7 +105,7 @@ export async function apiRequest<T>(
 
   const isFormData = typeof FormData !== 'undefined' && rest.body instanceof FormData;
 
-  const res = await fetch(`${API_URL}${path}`, {
+  const res = await fetch(`${getClientApiUrl()}${path}`, {
     ...rest,
     headers: {
       ...(!isFormData ? { 'Content-Type': 'application/json' } : {}),
@@ -127,7 +146,7 @@ export async function apiRequest<T>(
  */
 export async function serverFetch<T>(path: string, revalidate = 60): Promise<T | null> {
   try {
-    const res = await fetch(`${API_URL}${path}`, {
+    const res = await fetch(`${getServerApiUrl()}${path}`, {
       next: { revalidate },
     });
     if (!res.ok) return null;

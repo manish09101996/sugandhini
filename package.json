@@ -3,7 +3,12 @@
   "version": "1.0.0",
   "private": true,
   "description": "Sugandhini Spices — Full-Stack Next.js + NestJS + PostgreSQL E-Commerce Platform",
+  "engines": {
+    "node": ">=20.0.0"
+  },
   "scripts": {
+    "build": "npm --prefix backend install --no-audit --no-fund && npm --prefix backend run prisma:generate && npm --prefix backend run build && npm --prefix frontend install --no-audit --no-fund && npm --prefix frontend run build",
+    "start": "node server.js",
     "dev:backend": "npm --prefix backend run start:dev",
     "dev:frontend": "npm --prefix frontend run dev",
     "build:backend": "npm --prefix backend run build",
