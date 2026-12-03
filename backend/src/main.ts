@@ -19,7 +19,10 @@ async function bootstrap() {
 
   const frontendUrl = process.env.FRONTEND_URL || 'http://localhost:3000';
   app.enableCors({
-    origin: frontendUrl.split(',').map((u) => u.trim()),
+    origin:
+      frontendUrl.trim() === '*'
+        ? true
+        : frontendUrl.split(',').map((u) => u.trim()),
     credentials: true,
     methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
     allowedHeaders: ['Content-Type', 'Authorization'],
